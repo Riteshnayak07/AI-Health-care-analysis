@@ -1,6 +1,35 @@
 ID,Timestamp,Analysis Type,Input Symptoms,Detected Symptoms,Prediction,Confidence %,Triage Urgency
+56,2026-11-02 10:43:16,symptom,"fever, chills","fever, chills",Influenza (Flu),74.0,Moderate
+55,2026-11-02 10:43:04,symptom,"fever, chills","fever, chills",Influenza (Flu),74.0,Moderate
+54,2026-11-02 10:43:02,symptom,fever,fever,Influenza (Flu),62.0,Moderate
+53,2026-11-02 10:40:11,symptom,chest congestion,chest congestion,Respiratory Infection / Bronchitis,62.0,Moderate
+52,2026-10-29 15:19:40,symptom,fever,fever,Influenza (Flu),62.0,Moderate
+51,2026-10-29 15:19:40,symptom,fever,fever,Influenza (Flu),62.0,Moderate
+50,2026-10-28 18:22:15,symptom,"burning sensation after food, acid taste","heartburn, acid reflux",Acid Reflux / GERD,86.0,Mild
+49,2026-10-28 16:30:00,symptom,"high fever, chills, severe muscle aches","fever, fatigue, body pain",Viral Fever,84.0,Moderate
+48,2026-10-28 13:12:30,symptom,red itchy rash on forearms and neck,"rash, itching",Allergic Reaction / Dermatitis,79.5,Mild
+47,2026-10-28 10:05:44,symptom,one sided throbbing headache with nausea,"headache, nausea, dizziness",Migraine / Tension Headache,85.0,Moderate
+46,2026-10-28 08:20:10,symptom,"vomiting, loose stools and abdominal cramps","vomiting, diarrhea, stomach pain",Gastroenteritis (Stomach Infection),90.0,Moderate
+45,2026-10-27 14:40:02,symptom,"runny nose, continuous sneezing, mild headache","runny nose, sneezing, cough",Common Cold,82.0,Mild
+44,2026-10-27 11:15:20,symptom,severe chest pain and breathlessness,"chest pain, shortness of breath",Possible Cardiac Concern (Urgent),95.0,Urgent
+43,2026-10-27 09:30:15,symptom,"fever, cough, body ache, tiredness","fever, cough, body pain, fatigue",Influenza (Flu),88.5,Moderate
+42,2026-10-28 18:22:15,symptom,"burning sensation after food, acid taste","heartburn, acid reflux",Acid Reflux / GERD,86.0,Mild
+41,2026-10-28 16:30:00,symptom,"high fever, chills, severe muscle aches","fever, fatigue, body pain",Viral Fever,84.0,Moderate
+40,2026-10-28 13:12:30,symptom,red itchy rash on forearms and neck,"rash, itching",Allergic Reaction / Dermatitis,79.5,Mild
+39,2026-10-28 10:05:44,symptom,one sided throbbing headache with nausea,"headache, nausea, dizziness",Migraine / Tension Headache,85.0,Moderate
+38,2026-10-28 08:20:10,symptom,"vomiting, loose stools and abdominal cramps","vomiting, diarrhea, stomach pain",Gastroenteritis (Stomach Infection),90.0,Moderate
+37,2026-10-27 14:40:02,symptom,"runny nose, continuous sneezing, mild headache","runny nose, sneezing, cough",Common Cold,82.0,Mild
+36,2026-10-27 11:15:20,symptom,severe chest pain and breathlessness,"chest pain, shortness of breath",Possible Cardiac Concern (Urgent),95.0,Urgent
+35,2026-10-27 09:30:15,symptom,"fever, cough, body ache, tiredness","fever, cough, body pain, fatigue",Influenza (Flu),88.5,Moderate
+34,2026-10-28 18:22:15,symptom,"burning sensation after food, acid taste","heartburn, acid reflux",Acid Reflux / GERD,86.0,Mild
+33,2026-10-28 16:30:00,symptom,"high fever, chills, severe muscle aches","fever, fatigue, body pain",Viral Fever,84.0,Moderate
+32,2026-10-28 13:12:30,symptom,red itchy rash on forearms and neck,"rash, itching",Allergic Reaction / Dermatitis,79.5,Mild
+31,2026-10-28 10:05:44,symptom,one sided throbbing headache with nausea,"headache, nausea, dizziness",Migraine / Tension Headache,85.0,Moderate
+30,2026-10-28 08:20:10,symptom,"vomiting, loose stools and abdominal cramps","vomiting, diarrhea, stomach pain",Gastroenteritis (Stomach Infection),90.0,Moderate
+29,2026-10-27 14:40:02,symptom,"runny nose, continuous sneezing, mild headache","runny nose, sneezing, cough",Common Cold,82.0,Mild
+28,2026-10-27 11:15:20,symptom,severe chest pain and breathlessness,"chest pain, shortness of breath",Possible Cardiac Concern (Urgent),95.0,Urgent
+27,2026-10-27 09:30:15,symptom,"fever, cough, body ache, tiredness","fever, cough, body pain, fatigue",Influenza (Flu),88.5,Moderate
 26,2026-10-28 23:15:15,computer_vision,Medical Scan Image: skin.jpg (720 × 412 px),"Erythema: 384.259, Sharpness: 179.1",High Diagnostic Quality,79.0,Mild
-25,2026-10-28 23:12:19,symptom,"Just, Just, Just pin, Just, Just pin, Just pin, Free, Free work, Free work",,Common Cold,50.0,Mild
 24,2026-10-28 23:12:17,symptom,"Just, Just, Just pin, Just, Just pin, Just pin, Free, Free work",,Common Cold,50.0,Mild
 23,2026-10-28 23:12:06,symptom,"Just, Just, Just pin, Just, Just pin, Just pin",,Common Cold,50.0,Mild
 22,2026-10-28 23:12:03,symptom,"Just, Just, Just pin, Just, Just pin",,Common Cold,50.0,Mild

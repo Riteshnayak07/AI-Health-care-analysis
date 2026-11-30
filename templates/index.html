@@ -5,12 +5,63 @@
 {% block content %}
 <section class="hero-banner">
   <div class="badge-live">
-    <span class="dot-pulse"></span> PulseAI Clinical Diagnostics Online
+    <span class="dot-pulse"></span> PulseAI Multi-Modal Clinical Intelligence Online
   </div>
-  <h1>Intelligent Symptom Triage & Analysis</h1>
-  <p>Describe your physical health symptoms in everyday natural language or select quick symptom tags to receive instant NLP-assisted triage and specialist guidance.</p>
+  <h1>Intelligent Clinical Triage & Healthcare Suite</h1>
+  <p>Describe your physical symptoms in natural language, speak via microphone, or navigate to our specialized
+    Dermatology, Thyroid, and Cardiovascular centers.</p>
 </section>
 
+<!-- Feature Navigation Hub (Creative Cards) -->
+<div
+  style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px;">
+  <a href="/dermatology" class="glass-card"
+    style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #ec4899; padding: 18px; transition: transform 0.2s;"
+    onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🧴</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Skin AI Clinic</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">ABCD Lesion Analysis, Eczema, Psoriasis &
+      Heatmaps</div>
+  </a>
+
+  <a href="/thyroid" class="glass-card"
+    style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #8b5cf6; padding: 18px; transition: transform 0.2s;"
+    onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🦋</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Thyroid Suite</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">TSH/FT3/FT4 Lab Interpreter & Hypo/Hyper
+      Screener</div>
+  </a>
+
+  <a href="/cardiac" class="glass-card"
+    style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #ef4444; padding: 18px; transition: transform 0.2s;"
+    onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">❤️</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Cardiac Center</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">BP Staging, Angina vs Reflux, ASCVD 10-Yr
+      Risk</div>
+  </a>
+
+  <a href="/consultancy" class="glass-card"
+    style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #0284c7; padding: 18px; transition: transform 0.2s;"
+    onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">👨‍⚕️</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Consult Doctors</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Book Senior Cardiologists, Dermatologists,
+      Endocrinologists</div>
+  </a>
+
+  <a href="/hospitals" class="glass-card"
+    style="margin-bottom: 0; text-decoration: none; border-left: 4px solid #10b981; padding: 18px; transition: transform 0.2s;"
+    onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+    <div style="font-size: 26px; margin-bottom: 6px;">🏥</div>
+    <div style="font-weight: 800; color: var(--text-main); font-size: 15px;">Nearby Hospitals</div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">GPS Distance Sorting, Emergency Numbers &
+      Google Maps</div>
+  </a>
+</div>
+
+<!-- Main Symptom Assessment Consultation Form -->
 <div class="glass-card">
   <div class="card-header-bar">
     <div class="card-title-icon">
@@ -30,18 +81,26 @@
     <div class="form-group">
       <div class="form-label">
         <span>Describe How You Feel</span>
-        <div style="display: flex; gap: 12px; align-items: center;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
           <span class="hint">Try presets:</span>
-          <button type="button" class="quick-sample-btn" data-text="I have high fever, chills, persistent dry cough and severe body aches.">Flu</button>
-          <button type="button" class="quick-sample-btn" data-text="Sudden crushing chest pain radiating to left shoulder and severe breathlessness.">Chest Concern</button>
-          <button type="button" class="quick-sample-btn" data-text="One-sided throbbing headache with nausea and light sensitivity.">Migraine</button>
-          <button type="button" class="quick-sample-btn" data-text="Burning sensation in chest after eating, acid reflux and sour burps.">Reflux</button>
+          <button type="button" class="quick-sample-btn"
+            data-text="I have high fever, chills, persistent dry cough and severe body aches.">Flu</button>
+          <button type="button" class="quick-sample-btn"
+            data-text="Sudden crushing chest pain radiating to left shoulder and severe breathlessness.">Chest/Cardiac</button>
+          <button type="button" class="quick-sample-btn"
+            data-text="Chronic fatigue, unexplained weight gain, cold intolerance, dry skin and swollen neck.">Thyroid</button>
+          <button type="button" class="quick-sample-btn"
+            data-text="Itchy, red scaly patches and plaques with silvery scales on skin.">Skin/Plaque</button>
+          <button type="button" class="quick-sample-btn"
+            data-text="One-sided throbbing headache with nausea and light sensitivity.">Migraine</button>
         </div>
       </div>
 
       <div class="text-area-wrapper">
-        <textarea id="symptomsInput" name="symptoms" class="form-control" placeholder="E.g., I have been feeling feverish with a sore throat, dry cough, headache, and severe fatigue since yesterday..." required></textarea>
-        
+        <textarea id="symptomsInput" name="symptoms" class="form-control"
+          placeholder="E.g., I have been feeling feverish with a sore throat, dry cough, headache, and severe fatigue since yesterday..."
+          required></textarea>
+
         <div class="textarea-action-bar">
           <button type="button" id="voiceInputBtn" class="voice-btn" title="Click and speak your symptoms">
             <span>🎙️</span> Speak Symptoms
@@ -61,27 +120,27 @@
       <div class="category-tab-header">
         <button type="button" class="cat-tab-btn active" data-cat="all">All Categories</button>
         {% for cat_name in categories.keys() %}
-          <button type="button" class="cat-tab-btn" data-cat="{{ cat_name }}">{{ cat_name }}</button>
+        <button type="button" class="cat-tab-btn" data-cat="{{ cat_name }}">{{ cat_name }}</button>
         {% endfor %}
       </div>
 
       <div class="chips-cloud">
         {% for cat_name, sym_list in categories.items() %}
-          <div class="cat-cloud-group" data-cat="{{ cat_name }}" style="display: flex; flex-wrap: wrap; gap: 8px;">
-            {% for s in sym_list %}
-              <div class="symptom-chip" data-symptom="{{ s }}">
-                <span>+</span> {{ s|title }}
-              </div>
-            {% endfor %}
+        <div class="cat-cloud-group" data-cat="{{ cat_name }}" style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {% for s in sym_list %}
+          <div class="symptom-chip" data-symptom="{{ s }}">
+            <span>+</span> {{ s|title }}
           </div>
+          {% endfor %}
+        </div>
         {% endfor %}
       </div>
     </div>
 
-    <!-- Controls: Symptom Severity & Duration -->
-    <div class="controls-grid">
+    <!-- Controls: Symptom Severity, Duration & Nearby City Location -->
+    <div class="controls-grid" style="grid-template-columns: 1fr 1fr 1fr;">
       <div class="form-group">
-        <label class="form-label">Symptom Severity Intensity</label>
+        <label class="form-label">Symptom Severity</label>
         <div class="severity-pill-group">
           <label>
             <input type="radio" name="severity" value="mild">
@@ -99,14 +158,28 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Duration of Symptoms (Days): <span id="durationVal">2 Days</span></label>
-        <input type="range" name="duration" min="1" max="14" value="2" class="form-control" oninput="document.getElementById('durationVal').innerText = this.value + ' Days'">
+        <label class="form-label">Duration (Days): <span id="durationVal">2 Days</span></label>
+        <input type="range" name="duration" min="1" max="14" value="2" class="form-control"
+          oninput="document.getElementById('durationVal').innerText = this.value + ' Days'">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">My Location (For Hospital Finder)</label>
+        <select name="city" class="form-control">
+          <option value="Delhi NCR">Delhi NCR</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bangalore">Bangalore</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Kolkata">Kolkata</option>
+          <option value="Pune">Pune</option>
+        </select>
       </div>
     </div>
 
     <!-- Submit Button -->
     <button type="submit" class="btn btn-primary btn-full" style="font-size: 16px; padding: 15px;">
-      <span>🩺</span> Generate Clinical Assessment & Triage Report
+      <span>🩺</span> Generate Clinical Assessment, Matching Doctors & Nearest Hospitals
     </button>
   </form>
 </div>
@@ -114,14 +187,15 @@
 <!-- Real-time Live Assessment Card (Updated via AJAX while typing) -->
 <div id="liveResultCard" class="glass-card result-header-card" style="display: none; margin-top: 24px;">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary);">
+    <div
+      style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary);">
       ⚡ Live Diagnostic Prediction Preview
     </div>
     <span id="liveUrgencyBadge" class="badge-priority Mild">Mild Priority</span>
   </div>
 
   <h3 id="livePredictionText" class="condition-title" style="margin: 0 0 8px 0;">Condition Matching...</h3>
-  
+
   <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
     <div style="font-size: 14px; color: var(--text-muted);">
       Confidence: <strong id="liveConfidenceText" style="color: var(--primary);">0.0%</strong>

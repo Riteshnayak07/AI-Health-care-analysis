@@ -2,6 +2,7 @@
 PulseAI - NLP & Clinical Symptom Engine
 Provides medical taxonomy extraction, typo-tolerant symptom matching,
 TF-IDF + ML inference, triage urgency evaluation, and specialist recommendations.
+Includes dedicated clinical coverage for Thyroid, Cardiac, Dermatology, and Acute Illnesses.
 """
 import os
 import re
@@ -16,10 +17,10 @@ SYMPTOM_LEXICON = {
     # General / Systemic
     "fever": ["fever", "high temperature", "temperature", "feverish", "fewer", "pyrexia", "hot body", "burning up"],
     "chills": ["chills", "shivering", "shivers", "feeling cold"],
-    "fatigue": ["fatigue", "tired", "tiredness", "exhaustion", "weakness", "lethargy", "low energy", "fatigued"],
+    "fatigue": ["fatigue", "tired", "tiredness", "exhaustion", "weakness", "lethargy", "low energy", "fatigued", "sluggishness", "drowsiness"],
     "body pain": ["body pain", "body ache", "muscle pain", "muscle ache", "generalized ache", "myalgia"],
     "joint pain": ["joint pain", "joint ache", "pain in joints", "arthritis", "stiff joints"],
-    "sweating": ["sweating", "cold sweats", "night sweats", "excessive sweat"],
+    "sweating": ["sweating", "cold sweats", "night sweats", "excessive sweat", "diaphoresis"],
 
     # Head & Neurological
     "headache": ["headache", "head ache", "head pain", "migraine", "head throbbing", "temple pain", "cephalea"],
@@ -38,8 +39,9 @@ SYMPTOM_LEXICON = {
     "chest congestion": ["chest congestion", "mucus", "phlegm", "sputum", "lung congestion"],
 
     # Cardiovascular & Urgent
-    "chest pain": ["chest pain", "pain in chest", "chest tightness", "chest pressure", "heavy chest", "angina"],
-    "palpitations": ["palpitations", "rapid heartbeat", "racing heart", "pounding heart", "irregular pulse"],
+    "chest pain": ["chest pain", "pain in chest", "chest tightness", "chest pressure", "heavy chest", "angina", "crushing chest", "sternal pain"],
+    "palpitations": ["palpitations", "rapid heartbeat", "racing heart", "pounding heart", "irregular pulse", "fluttering heart"],
+    "arm pain": ["left arm pain", "radiating pain to arm", "arm numbness", "jaw pain", "shoulder pain"],
 
     # Gastrointestinal
     "nausea": ["nausea", "nauseous", "feeling sick", "queasy"],
@@ -48,10 +50,23 @@ SYMPTOM_LEXICON = {
     "stomach pain": ["stomach pain", "abdominal pain", "tummy ache", "belly pain", "stomach cramps", "cramping"],
     "heartburn": ["heartburn", "acid reflux", "chest burn", "sour burps", "indigestion", "gerd", "acidity"],
 
-    # Dermatological
-    "rash": ["rash", "skin rash", "red spots", "red patches", "hives", "skin breakout"],
+    # Thyroid & Metabolic Specific
+    "cold intolerance": ["cold intolerance", "feeling unusually cold", "cold hands and feet", "sensitive to cold", "chilled easily"],
+    "heat intolerance": ["heat intolerance", "feeling too hot", "cannot tolerate heat", "sweating excessively in mild weather"],
+    "weight gain": ["unexplained weight gain", "weight gain", "gaining weight rapidly", "puffy weight"],
+    "weight loss": ["unexplained weight loss", "weight loss", "losing weight without diet", "rapid weight drop"],
+    "swollen neck": ["swollen neck", "neck swelling", "goiter", "thyroid swelling", "enlarged thyroid", "tight collar feeling"],
+    "hair loss": ["hair loss", "hair thinning", "brittle hair", "dry hair falling out", "eyebrow thinning"],
+    "hand tremors": ["hand tremors", "shaky hands", "trembling fingers", "shakiness"],
+    "tsh abnormality": ["high tsh", "elevated tsh", "low tsh", "tsh abnormal", "thyroid problem", "hypothyroid", "hyperthyroid"],
+
+    # Dermatological / Skin Diseases
+    "rash": ["rash", "skin rash", "red spots", "red patches", "hives", "skin breakout", "welts"],
     "itching": ["itching", "itchy", "itchy skin", "pruritus", "scratching"],
     "skin redness": ["skin redness", "erythema", "inflamed skin"],
+    "scaly skin": ["scaly skin", "silvery scales", "flaking skin", "peeling skin", "scaly patches", "plaques"],
+    "ring shaped rash": ["ring shaped rash", "ringworm", "circular red border", "annular rash", "tinea"],
+    "acne": ["acne", "pimples", "pustules", "comedones", "blackheads", "facial breakouts"],
 
     # Urinary
     "burning urination": ["burning urination", "painful urination", "dysuria", "stinging when peeing", "burn when peeing"],
@@ -105,15 +120,59 @@ CLINICAL_KNOWLEDGE = {
         "red_flags": "Gasping for breath, blood in cough/sputum, or severe wheezing."
     },
     "Possible Cardiac Concern (Urgent)": {
-        "description": "Potentially critical cardiovascular episode requiring rapid clinical evaluation.",
+        "description": "Potentially critical acute cardiovascular episode requiring urgent emergency triage.",
         "urgency": "Urgent",
         "specialist": "Cardiologist / Emergency Medicine (Immediate)",
         "home_care": [
-            "Stop all physical activity immediately and sit comfortably upright.",
-            "Loosen tight clothing around chest, neck, and waist.",
-            "Have someone call for an emergency ambulance (108 / 112 / 911) right away."
+            "Stop all physical exertion immediately; sit comfortably in an upright or semi-recumbent posture.",
+            "Loosen tight clothing around neck, chest, and waist.",
+            "Have someone call for an emergency ambulance (108 / 112 / 911) right away. Chew a 300mg soluble aspirin if medically advised and not allergic."
         ],
-        "red_flags": "Crushing chest pressure, pain radiating to left arm/jaw, diaphoresis, or collapse."
+        "red_flags": "Crushing chest pressure, pain radiating to left arm/jaw, diaphoresis (cold sweats), or sudden syncope/collapse."
+    },
+    "Hypothyroidism / Thyroid Disorder": {
+        "description": "Underactive thyroid gland producing insufficient thyroxine (T4/T3), leading to metabolic slowdown.",
+        "urgency": "Moderate",
+        "specialist": "Endocrinologist / Thyroid Specialist",
+        "home_care": [
+            "Undergo a complete serum thyroid profile (TSH, Free T3, Free T4) in the morning in a fasting state.",
+            "Ensure adequate dietary selenium (Brazil nuts, sunflower seeds) and balanced iodized salt intake.",
+            "Avoid consuming raw goitrogenic vegetables (cabbage, cauliflower, kale) in large quantities; steam or cook them well."
+        ],
+        "red_flags": "Severe lethargy progressing to confusion, profound hypothermia, or marked facial/periorbital swelling (Myxedema)."
+    },
+    "Hyperthyroidism / Overactive Thyroid": {
+        "description": "Overactive thyroid gland synthesizing excessive thyroid hormones, driving accelerated hypermetabolism.",
+        "urgency": "Moderate",
+        "specialist": "Endocrinologist",
+        "home_care": [
+            "Schedule an endocrinology consult for thyroid antibody testing (Anti-TPO, TRAb) and thyroid ultrasound.",
+            "Limit stimulant intake (caffeine, energy drinks, nicotine) that aggravate tachycardia and palpitations.",
+            "Keep well-hydrated and rest in a cool, air-conditioned environment."
+        ],
+        "red_flags": "Extremely rapid heart rate (>140 BPM at rest), severe agitation, high fever, or vomiting (Thyroid Storm emergency)."
+    },
+    "Eczema / Atopic Dermatitis": {
+        "description": "Chronic inflammatory cutaneous condition characterized by dry skin, intense itching, and recurrent erythematous flares.",
+        "urgency": "Moderate",
+        "specialist": "Dermatologist (Cutaneous Specialist)",
+        "home_care": [
+            "Apply thick ceramide barrier creams or petroleum jelly within 3 minutes after bathing.",
+            "Switch to fragrance-free, hypoallergenic body washes; avoid harsh scrubbing.",
+            "Use cool compresses to reduce itching instead of scratching to avoid lichenification."
+        ],
+        "red_flags": "Oozing yellow crusts, painful pustules, fever, or rapidly spreading redness."
+    },
+    "Psoriasis / Scaly Plaque": {
+        "description": "Autoimmune dermatosis with hyper-proliferation of keratinocytes producing thick erythematous plaques with silvery scales.",
+        "urgency": "Moderate",
+        "specialist": "Dermatologist / Rheumatologist",
+        "home_care": [
+            "Moisturize multiple times daily with heavy ointments containing urea or salicylic acid.",
+            "Gentle natural sunlight exposure (10-15 minutes) can help down-regulate cutaneous T-cells.",
+            "Do not vigorously pick or scrape scales to prevent Koebner phenomenon."
+        ],
+        "red_flags": "Generalized body-wide redness (erythrodermic psoriasis) or painful, swollen finger/toe joints (psoriatic arthritis)."
     },
     "Gastroenteritis (Stomach Infection)": {
         "description": "Inflammation of digestive lining, commonly from food or waterborne pathogens.",
@@ -205,13 +264,10 @@ def extract_symptoms(text: str):
     
     # Sort phrases by descending length so multi-word phrases match first
     for canonical, variations in SYMPTOM_LEXICON.items():
-        matched = False
         for v in sorted(variations, key=lambda x: -len(x)):
-            # Word boundary check or substring for phrases
             pattern = r'\b' + re.escape(v) + r'\b' if len(v) <= 5 else re.escape(v)
             if re.search(pattern, clean):
                 found.append(canonical)
-                matched = True
                 break
     return list(dict.fromkeys(found))
 
@@ -219,6 +275,7 @@ def predict_condition(text: str, detected_symptoms: list = None, severity: str =
     """
     Ensemble diagnostic inference combining NLP rule safety checks
     with TF-IDF ML model prediction probabilities.
+    Includes explicit coverage for Thyroid, Cardiac, and Skin conditions.
     """
     if detected_symptoms is None:
         detected_symptoms = extract_symptoms(text)
@@ -226,7 +283,7 @@ def predict_condition(text: str, detected_symptoms: list = None, severity: str =
     s_set = set(detected_symptoms)
     
     # 1. Critical Emergency Override: Cardiac / Acute respiratory distress
-    if "chest pain" in s_set or ("shortness of breath" in s_set and ("chest pain" in s_set or "dizziness" in s_set)):
+    if "chest pain" in s_set or "arm pain" in s_set or ("shortness of breath" in s_set and ("chest pain" in s_set or "dizziness" in s_set)):
         info = CLINICAL_KNOWLEDGE["Possible Cardiac Concern (Urgent)"]
         return {
             "prediction": "Possible Cardiac Concern (Urgent)",
@@ -239,7 +296,28 @@ def predict_condition(text: str, detected_symptoms: list = None, severity: str =
             "secondary_matches": ["Respiratory Infection / Bronchitis", "Hypertension / Stress"]
         }
 
-    # 2. ML Model Inference
+    # 2. Rule-based heuristic scoring across full taxonomy
+    scores = {
+        "Common Cold": len(s_set & {"cold", "runny nose", "cough", "sneezing", "nasal congestion", "sore throat"}),
+        "Influenza (Flu)": len(s_set & {"fever", "cough", "body pain", "fatigue", "chills", "headache", "sore throat"}),
+        "Viral Fever": len(s_set & {"fever", "headache", "body pain", "fatigue", "sweating", "chills"}),
+        "Hypothyroidism / Thyroid Disorder": len(s_set & {"cold intolerance", "weight gain", "fatigue", "swollen neck", "hair loss", "tsh abnormality"}),
+        "Hyperthyroidism / Overactive Thyroid": len(s_set & {"heat intolerance", "weight loss", "palpitations", "hand tremors", "sweating", "swollen neck", "tsh abnormality"}),
+        "Eczema / Atopic Dermatitis": len(s_set & {"rash", "itching", "skin redness", "scaly skin"}),
+        "Psoriasis / Scaly Plaque": len(s_set & {"scaly skin", "skin redness", "rash", "joint pain"}),
+        "Gastroenteritis (Stomach Infection)": len(s_set & {"vomiting", "nausea", "diarrhea", "stomach pain"}),
+        "Migraine / Tension Headache": len(s_set & {"headache", "dizziness", "nausea", "light sensitivity"}),
+        "Allergic Reaction / Dermatitis": len(s_set & {"rash", "itching", "skin redness", "runny nose", "sneezing"}),
+        "Respiratory Infection / Bronchitis": len(s_set & {"cough", "sore throat", "wheezing", "chest congestion", "shortness of breath"}),
+        "Acid Reflux / GERD": len(s_set & {"heartburn", "stomach pain", "nausea"}),
+        "Hypertension / Stress": len(s_set & {"headache", "dizziness", "palpitations"}),
+        "Urinary Tract Infection": len(s_set & {"burning urination", "frequent urination", "stomach pain", "fever"})
+    }
+
+    best_rule = max(scores, key=scores.get)
+    best_rule_score = scores[best_rule]
+
+    # 3. ML Model Inference
     model = get_ml_model()
     ml_pred = None
     ml_confidence = 0.0
@@ -253,30 +331,11 @@ def predict_condition(text: str, detected_symptoms: list = None, severity: str =
             top_idx = sorted_indices[0]
             ml_pred = classes[top_idx]
             ml_confidence = float(probs[top_idx]) * 100.0
-            
-            # Secondary differential matches (next top 2 classes)
             for idx in sorted_indices[1:3]:
                 if probs[idx] > 0.08:
                     secondary.append(classes[idx])
         except Exception:
             ml_pred = None
-
-    # 3. Rule-based heuristic scoring fallback / corroboration
-    scores = {
-        "Common Cold": len(s_set & {"cold", "runny nose", "cough", "sneezing", "nasal congestion", "sore throat"}),
-        "Influenza (Flu)": len(s_set & {"fever", "cough", "body pain", "fatigue", "chills", "headache", "sore throat"}),
-        "Viral Fever": len(s_set & {"fever", "headache", "body pain", "fatigue", "sweating", "chills"}),
-        "Gastroenteritis (Stomach Infection)": len(s_set & {"vomiting", "nausea", "diarrhea", "stomach pain"}),
-        "Migraine / Tension Headache": len(s_set & {"headache", "dizziness", "nausea", "light sensitivity"}),
-        "Allergic Reaction / Dermatitis": len(s_set & {"rash", "itching", "skin redness", "runny nose", "sneezing"}),
-        "Respiratory Infection / Bronchitis": len(s_set & {"cough", "sore throat", "wheezing", "chest congestion", "shortness of breath"}),
-        "Acid Reflux / GERD": len(s_set & {"heartburn", "stomach pain", "nausea"}),
-        "Hypertension / Stress": len(s_set & {"headache", "dizziness", "palpitations"}),
-        "Urinary Tract Infection": len(s_set & {"burning urination", "frequent urination", "stomach pain", "fever"})
-    }
-
-    best_rule = max(scores, key=scores.get)
-    best_rule_score = scores[best_rule]
 
     if best_rule_score == 0 and not ml_pred:
         return {
@@ -290,8 +349,13 @@ def predict_condition(text: str, detected_symptoms: list = None, severity: str =
             "secondary_matches": []
         }
 
-    # Decide between ML prediction and Rule-based prediction
-    if ml_pred and ml_confidence >= 35.0:
+    # If rule has strong match for specialized area (Thyroid, Skin, Cardiac), prioritize it
+    specialized_rules = ["Hypothyroidism / Thyroid Disorder", "Hyperthyroidism / Overactive Thyroid",
+                         "Eczema / Atopic Dermatitis", "Psoriasis / Scaly Plaque"]
+    if best_rule in specialized_rules and best_rule_score >= 1:
+        prediction = best_rule
+        confidence = min(94.0, 60.0 + (best_rule_score * 12.0))
+    elif ml_pred and ml_confidence >= 40.0:
         prediction = ml_pred
         confidence = min(96.0, max(52.0, ml_confidence))
     else:
@@ -301,7 +365,6 @@ def predict_condition(text: str, detected_symptoms: list = None, severity: str =
     info = CLINICAL_KNOWLEDGE.get(prediction, CLINICAL_KNOWLEDGE["Common Cold"])
     urgency = info["urgency"]
 
-    # Adjust urgency based on severity slider and duration
     if severity == "severe":
         if urgency == "Moderate":
             urgency = "Urgent"

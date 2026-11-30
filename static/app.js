@@ -46,66 +46,155 @@ function updateThemeIcon(theme) {
 }
 
 /* ==========================================================================
-   2. Voice Recognition (Web Speech API)
+   2. Voice Recognition (Web Speech API) - Robust Implementation
    ========================================================================== */
-function initVoiceInput() {
-  const voiceBtn = document.getElementById("voiceInputBtn");
-  const textarea = document.getElementById("symptomsInput");
-  if (!voiceBtn || !textarea) return;
-
+function createVoiceRecognition(voiceBtn, textarea, statusDiv) {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  // Check HTTPS requirement (Chrome blocks mic on plain HTTP except localhost)
+  if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+    voiceBtn.disabled = true;
+    voiceBtn.title = "Microphone requires HTTPS. Run app on localhost or a secure server.";
+    voiceBtn.style.opacity = "0.4";
+    if (statusDiv) statusDiv.textContent = "⚠️ Voice requires HTTPS or localhost.";
+    return null;
+  }
+
   if (!SpeechRecognition) {
-    voiceBtn.title = "Voice recognition not supported in this browser";
-    voiceBtn.style.opacity = "0.5";
-    return;
+    voiceBtn.title = "Voice recognition not supported. Use Chrome or Edge.";
+    voiceBtn.style.opacity = "0.4";
+    if (statusDiv) statusDiv.textContent = "⚠️ Browser does not support voice input. Try Chrome/Edge.";
+    return null;
   }
 
   const recognition = new SpeechRecognition();
   recognition.continuous = false;
-  recognition.interimResults = false;
+  recognition.interimResults = true;        // Show live interim text
+  recognition.maxAlternatives = 1;
   recognition.lang = "en-US";
 
   let isListening = false;
+  let hadResult = false;
+
+  function showStatus(msg, isError = false) {
+    if (!statusDiv) return;
+    statusDiv.style.display = "block";
+    statusDiv.style.color = isError ? "#ef4444" : "var(--primary)";
+    statusDiv.textContent = msg;
+  }
+
+  function resetBtn() {
+    isListening = false;
+    voiceBtn.classList.remove("listening");
+    voiceBtn.innerHTML = `<span>🎙️</span> Speak Symptoms`;
+  }
 
   voiceBtn.addEventListener("click", () => {
     if (isListening) {
-      recognition.stop();
-    } else {
-      try {
-        recognition.start();
-      } catch (e) {
-        console.error("Speech recognition error:", e);
-      }
+      recognition.abort();
+      resetBtn();
+      showStatus("Stopped listening.");
+      return;
+    }
+    hadResult = false;
+    try {
+      recognition.abort(); // Ensure clean state before starting
+      setTimeout(() => {
+        try {
+          recognition.start();
+        } catch (err) {
+          showStatus("Could not start microphone: " + err.message, true);
+          resetBtn();
+        }
+      }, 100);
+    } catch (e) {
+      // Ignore abort errors on first call
     }
   });
 
   recognition.onstart = () => {
     isListening = true;
+    hadResult = false;
     voiceBtn.classList.add("listening");
-    voiceBtn.innerHTML = `<span>🎙️</span> Listening... Speak now`;
+    voiceBtn.innerHTML = `<span>🎙️</span> Listening… Click to Stop`;
+    showStatus("🎙️ Listening… Speak clearly into your microphone.");
   };
 
   recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    if (textarea.value.trim()) {
-      textarea.value += ", " + transcript;
-    } else {
-      textarea.value = transcript;
+    let interim = "";
+    let final = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const t = event.results[i][0].transcript;
+      if (event.results[i].isFinal) { final += t; hadResult = true; }
+      else interim += t;
     }
-    textarea.dispatchEvent(new Event("input"));
+    if (interim) showStatus(`🎙️ Hearing: "${interim}"`);
+    if (final) {
+      if (textarea.value.trim()) {
+        textarea.value += ", " + final.trim();
+      } else {
+        textarea.value = final.trim();
+      }
+      textarea.dispatchEvent(new Event("input"));
+      showStatus(`✅ Added: "${final.trim()}"`);
+    }
   };
 
   recognition.onend = () => {
-    isListening = false;
-    voiceBtn.classList.remove("listening");
-    voiceBtn.innerHTML = `<span>🎙️</span> Speak Symptoms`;
+    resetBtn();
+    if (!hadResult && statusDiv && !statusDiv.textContent.startsWith("❌")) {
+      showStatus("No speech detected. Try speaking louder or check microphone.", true);
+    }
   };
 
-  recognition.onerror = () => {
-    isListening = false;
-    voiceBtn.classList.remove("listening");
-    voiceBtn.innerHTML = `<span>🎙️</span> Speak Symptoms`;
+  recognition.onerror = (event) => {
+    resetBtn();
+    const errorMessages = {
+      "not-allowed":          "❌ Microphone permission denied. Click the 🔒 icon in browser address bar → Allow Microphone.",
+      "network":              "❌ Network error. Check your internet connection and try again.",
+      "no-speech":            "⚠️ No speech detected. Please speak clearly into your microphone.",
+      "service-not-available":"❌ Speech service unavailable. Try refreshing the page.",
+      "audio-capture":        "❌ No microphone found. Please connect a microphone and try again.",
+      "aborted":              ""   // User intentionally stopped — no message needed
+    };
+    const msg = errorMessages[event.error] || `❌ Voice error: ${event.error}`;
+    if (msg) showStatus(msg, true);
   };
+
+  return recognition;
+}
+
+function initVoiceInput() {
+  // --- Primary voice button on symptom checker page ---
+  const voiceBtn = document.getElementById("voiceInputBtn");
+  const textarea = document.getElementById("symptomsInput");
+
+  if (voiceBtn && textarea) {
+    // Create a status message div below the voice button (if not already in HTML)
+    let statusDiv = document.getElementById("voiceStatusMsg");
+    if (!statusDiv) {
+      statusDiv = document.createElement("div");
+      statusDiv.id = "voiceStatusMsg";
+      statusDiv.style.cssText = "font-size: 12px; font-weight: 600; margin-top: 6px; min-height: 18px; display: none; transition: color 0.3s;";
+      voiceBtn.insertAdjacentElement("afterend", statusDiv);
+    }
+    createVoiceRecognition(voiceBtn, textarea, statusDiv);
+  }
+
+  // --- Secondary voice button on dermatology notes field ---
+  const skinVoiceBtn = document.getElementById("skinVoiceBtn");
+  const skinInput = document.getElementById("skinSymptomInput");
+
+  if (skinVoiceBtn && skinInput) {
+    let skinStatusDiv = document.getElementById("skinVoiceStatus");
+    if (!skinStatusDiv) {
+      skinStatusDiv = document.createElement("div");
+      skinStatusDiv.id = "skinVoiceStatus";
+      skinStatusDiv.style.cssText = "font-size: 12px; font-weight: 600; margin-top: 6px; min-height: 18px; display: none; transition: color 0.3s;";
+      skinVoiceBtn.insertAdjacentElement("afterend", skinStatusDiv);
+    }
+    createVoiceRecognition(skinVoiceBtn, skinInput, skinStatusDiv);
+  }
 }
 
 /* ==========================================================================

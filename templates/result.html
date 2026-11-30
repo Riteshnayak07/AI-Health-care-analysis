@@ -65,6 +65,74 @@
       </div>
     </div>
 
+    <!-- Recommended Specialist Doctors for this Condition -->
+    {% if doctors %}
+      <div class="glass-card">
+        <div class="card-header-bar" style="margin-bottom: 16px; padding-bottom: 10px;">
+          <div class="card-title-icon">
+            <div class="icon-box" style="background: rgba(14, 165, 233, 0.1); color: var(--primary);">👨‍⚕️</div>
+            <div>
+              <h3 style="font-size: 18px;">Recommended Doctors for Your Symptoms</h3>
+              <p class="hint">Specialists experienced in treating {{ prediction }}</p>
+            </div>
+          </div>
+          <a href="/consultancy?symptom={{ prediction }}" style="font-size: 13px; font-weight: 600;">View All Doctors &rarr;</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          {% for doc in doctors %}
+            <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <div style="font-weight: 700; font-size: 15px; color: var(--text-main);">{{ doc.name }} (★ {{ doc.rating }})</div>
+                <div style="font-size: 12px; color: var(--primary); font-weight: 600;">{{ doc.specialty }} &bull; {{ doc.title }}</div>
+                <div style="font-size: 12px; color: var(--text-muted);">🏥 {{ doc.hospital }} &bull; Slot: {{ doc.next_slot }}</div>
+              </div>
+              <a href="/consultancy?symptom={{ prediction }}#bookForm" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">
+                Book Consultation
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Nearby Hospitals to Visit -->
+    {% if hospitals %}
+      <div class="glass-card">
+        <div class="card-header-bar" style="margin-bottom: 16px; padding-bottom: 10px;">
+          <div class="card-title-icon">
+            <div class="icon-box" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">🏥</div>
+            <div>
+              <h3 style="font-size: 18px;">Nearby Hospitals to Visit</h3>
+              <p class="hint">Specialized trauma, cardiac, and clinical centers near you</p>
+            </div>
+          </div>
+          <a href="/hospitals" style="font-size: 13px; font-weight: 600;">Browse All Hospitals &rarr;</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          {% for h in hospitals %}
+            <div style="background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-weight: 700; font-size: 15px; color: var(--text-main);">{{ h.name }}</span>
+                  <span style="font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(14, 165, 233, 0.1); color: var(--primary);">
+                    {{ h.distance_km }} km away
+                  </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted); margin: 2px 0;">📍 {{ h.address }}</div>
+                <div style="font-size: 12px; color: #ef4444; font-weight: 600;">📞 24/7 Emergency: {{ h.emergency_phone }}</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <a href="tel:{{ h.emergency_phone }}" class="btn btn-danger" style="padding: 7px 12px; font-size: 12px;">Call</a>
+                <a href="{{ h.maps_url }}" target="_blank" class="btn btn-secondary" style="padding: 7px 12px; font-size: 12px;">Navigate</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
     <!-- Home Care & Self Management -->
     <div class="glass-card">
       <div class="card-header-bar" style="margin-bottom: 16px; padding-bottom: 10px;">
@@ -124,17 +192,23 @@
       </div>
     {% endif %}
 
-    <!-- Quick Actions Card -->
+    <!-- Quick Navigation to Specialized Health Centers -->
     <div class="glass-card">
-      <h4 style="font-size: 15px; margin-bottom: 12px;">Next Steps</h4>
-      <a href="/emergency" class="btn btn-secondary btn-full" style="margin-bottom: 10px; font-size: 13px;">
-        <span>🚑</span> View Emergency Directory
+      <h4 style="font-size: 15px; margin-bottom: 12px;">Specialized Health Centers</h4>
+      <a href="/dermatology" class="btn btn-secondary btn-full" style="margin-bottom: 10px; font-size: 13px; color: #ec4899;">
+        <span>🧴</span> Skin AI Clinic
       </a>
-      <a href="/vitals" class="btn btn-secondary btn-full" style="margin-bottom: 10px; font-size: 13px;">
-        <span>🧮</span> Calculate Health Vitals
+      <a href="/cardiac" class="btn btn-secondary btn-full" style="margin-bottom: 10px; font-size: 13px; color: #ef4444;">
+        <span>❤️</span> Cardiac Center
       </a>
-      <a href="/dashboard" class="btn btn-secondary btn-full" style="font-size: 13px;">
-        <span>📊</span> Open Analytics Dashboard
+      <a href="/thyroid" class="btn btn-secondary btn-full" style="margin-bottom: 10px; font-size: 13px; color: #8b5cf6;">
+        <span>🦋</span> Thyroid Suite & Lab
+      </a>
+      <a href="/hospitals" class="btn btn-secondary btn-full" style="margin-bottom: 10px; font-size: 13px;">
+        <span>🏥</span> Nearby Hospital Locator
+      </a>
+      <a href="/emergency" class="btn btn-secondary btn-full" style="font-size: 13px;">
+        <span>🚑</span> Emergency Directory
       </a>
     </div>
   </div>
